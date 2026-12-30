@@ -1,0 +1,75 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ruff==0.17.8
+      - run: ruff check .
+      - run: python -X utf8 -m unittest
+      - name: Lee este equipo de verdad
+        shell: bash
+        run: |
+          python -X utf8 -m holdfire --texto || test $? -le 2
+          python -X utf8 -m holdfire --lang en --text || test $? -le 2
+      - name: Se instala en Linux y se saca sin dejar restos
+        if: runner.os == 'Linux'
+        run: |
+          LANG=C.UTF-8 sudo -E sh instalar.sh | grep 'type: holdfire'
+          cd /tmp && holdfire --text | tail -4
+          sudo sh /opt/holdfire/instalar.sh --remove
+          for x in /opt/holdfire /usr/local/bin/holdfire /usr/share/applications/holdfire.desktop; do test ! -e "$x"; done
+
+  distribuciones:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {imagen: "fedora:42", antes: "dnf -qy install python3 >/dev/null"}
+          - {imagen: "rockylinux/rockylinux:9", antes: "dnf -qy install python3 >/dev/null"}
+          - {imagen: "archlinux:base", antes: "pacman -Sy --noconfirm python >/dev/null"}
+          - {imagen: "debian:12", antes: "apt-get -qq update && apt-get -qqy install python3 >/dev/null"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/x:ro" -w /x -e PYTHONDONTWRITEBYTECODE=1 ${{ matrix.imagen }} sh -ec '${{ matrix.antes }}; python3 -m holdfire --texto | tail -30'
+
+  instalador:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Se instala, abre la ventana y se va sin dejar nada
+        shell: powershell
+        run: |
+          $d = "$env:LOCALAPPDATA\Programs\Holdfire"; $a = "$([Environment]::GetFolderPath('Programs'))\Holdfire.lnk"
+          .\instalar.ps1
+          if ($LASTEXITCODE -or -not (Test-Path $a)) { throw 'No se instalo' }
+          Start-Sleep 15
+          $v = Get-Process msedge, chrome -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like 'Holdfire*'
+          $v | Format-Table Name, MainWindowTitle
+          if (-not $v) { throw 'No abrio la ventana' }
+          $v | ForEach-Object { $_.CloseMainWindow() } | Out-Null
+          Start-Sleep 9
+          if (Get-Process pythonw -ErrorAction SilentlyContinue) { throw 'Sigue corriendo con la ventana cerrada' }
+          & "$d\instalar.ps1" -Quitar
+          if ((Test-Path $d) -or (Test-Path $a) -or (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Holdfire')) { throw 'Quedaron restos' }

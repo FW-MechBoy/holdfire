@@ -1,0 +1,43 @@
+<!doctype html><html lang="__IDIOMA__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holdfire</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M44 34h14v26H44z' fill='%233a504b'/%3E%3Cpath d='M2 18h60v20H2z' fill='%23ecfff8'/%3E%3Cpath d='M12 18h12L14 38H2zM36 18h12L38 38H26zM60 18h2v16l-2 4H50z' fill='%23ff2e4d'/%3E%3C/svg%3E">
+<style>
+:root{--n:#07110f;--p:#0f1d1a;--l:#24403a;--t:#ecfff8;--g:#93ada7;--espera:#ff2e4d;--dale:#3dff9a;--no_se:#ffc23d;--v:#93ada7;color-scheme:dark}
+[data-v=espera]{--v:var(--espera)}[data-v=dale],[data-v=al_dia]{--v:var(--dale)}[data-v=no_se]{--v:var(--no_se)}
+*{box-sizing:border-box}body{margin:0;background:var(--n);color:var(--t);font:16.5px/1.5 Corbel,"Trebuchet MS",Ubuntu,"Noto Sans","DejaVu Sans",sans-serif;font-variant-numeric:lining-nums;min-height:100vh}main{max-width:1160px;margin:auto;padding:0 32px 64px}
+.marca,h1,h2{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","DejaVu Sans Condensed",sans-serif;font-weight:400}
+.cab{display:flex;align-items:center;gap:22px;padding:20px 0 6px}.marca{font-size:29px;line-height:1;letter-spacing:.03em;color:var(--v)}.cab p{margin:0;color:var(--g);font-size:14px;max-width:70ch}
+.len{margin-left:auto;display:flex;gap:4px}button{font:inherit;color:inherit;cursor:pointer}.len button{font-size:14px;color:var(--g);background:none;border:1px solid var(--l);padding:5px 10px}.len [aria-pressed=true]{color:var(--n);background:var(--t);border-color:var(--t)}
+:focus-visible{outline:3px solid var(--t)!important;outline-offset:3px}
+.frente{position:relative;overflow:hidden;padding:34px 0 200px;border-bottom:10px solid var(--l)}h1{margin:0;font-size:clamp(70px,15vw,184px);line-height:.95;color:var(--v);position:relative;width:max-content;max-width:100%}h1.preg{font-size:clamp(48px,9vw,112px);color:var(--t)}
+.sis{color:var(--g);margin:0 0 4px}.mot{margin:14px 0 0;padding:0;list-style:none;font-size:20px;line-height:1.4;max-width:46ch;position:relative}.mot li+li{margin-top:8px}
+.barr{position:absolute;right:0;bottom:0;width:100%;height:auto;pointer-events:none}.pluma{transform-origin:1062px 520px;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}.barr .r{fill:var(--v)}.barr .luz{fill:var(--v)}
+[data-v=espera] .luz{animation:l 1s steps(2) infinite}@keyframes l{50%{opacity:.25}}[data-v=dale] .pluma,[data-v=al_dia] .pluma{transform:rotate(74deg)}[data-v=no_se] .pluma{transform:rotate(11deg)}[data-v=""] .pluma{animation:s 1.8s ease-in-out infinite alternate}@keyframes s{from{transform:rotate(1deg)}to{transform:rotate(16deg)}}
+.otra{background:var(--n);border:1px solid var(--g);padding:9px 17px;margin-top:20px;position:relative}.otra:hover{border-color:var(--t)}
+.riesgo{background:var(--no_se);color:#1c1300;padding:18px 24px;margin-top:28px}.riesgo h2{margin:0 0 6px;color:inherit}.riesgo p{margin:4px 0;max-width:80ch}
+h2{font-size:29px;line-height:1.1;margin:44px 0 12px;letter-spacing:.01em}.caso{border-left:8px solid var(--l);background:var(--p);padding:14px 20px;margin-bottom:8px;overflow-wrap:anywhere}.caso b{font-size:18px;display:block}.caso p{margin:4px 0 0;color:#c4dad4}.caso .nota{color:var(--t)}.caso.si{border-color:var(--espera)}.caso.quizas{border-color:var(--no_se)}a{color:var(--t);text-underline-offset:3px}.caso a{display:inline-block;margin-top:7px;font-size:15px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.fila{padding:9px 0;border-top:1px solid var(--l);overflow-wrap:anywhere}.fila small{display:block;color:var(--g);font-size:14.5px}.lim{color:var(--g);margin-top:26px}
+.err{background:#4d0713;border-left:8px solid var(--espera);padding:12px 18px;position:relative}.err:empty{display:none}.carga{font-size:20px;min-height:1.5em;position:relative}details{margin-top:4px}summary{cursor:pointer;color:var(--g);padding:9px 0}[hidden]{display:none!important}
+@media(max-width:860px){main{padding:0 16px 40px}.cab{flex-wrap:wrap;gap:10px}.dos{grid-template-columns:1fr}.frente{padding-bottom:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body data-v=""><main>
+<header class="cab"><div class="marca">HOLDFIRE</div><p id="lee"></p><div class="len" id="len"></div></header>
+<section class="frente"><svg class="barr" viewBox="0 0 1160 640" aria-hidden="true"><path d="M1030 520h64v130h-64z" fill="#3a504b"/><g class="pluma"><path d="M-40 492h1134v56H-40z" fill="#ecfff8"/><g id="rayas"></g><circle cx="1062" cy="520" r="17" fill="#07110f"/></g><circle class="luz" cx="1062" cy="592" r="16"/></svg>
+<div aria-live="polite"><p class="sis" id="sis"></p><h1 id="tit" class="preg"></h1><ul class="mot" id="mot"></ul></div><p class="carga" id="carga" role="status"></p><p class="err" id="err" role="alert"></p><button class="otra" id="otra" hidden></button></section>
+<div id="detalle"></div></main><script>
+const T=__TEXTOS__,$=s=>document.querySelector(s),N=(e,c,x)=>{const n=document.createElement(e);if(c)n.className=c;if(x!=null)n.textContent=x;return n},IDI=document.documentElement.lang,pon=(i,x)=>$(i).textContent=x;
+$('#rayas').replaceChildren(...Array.from({length:10},(_,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path'),x=i*110-40;p.setAttribute('class','r');p.setAttribute('d',`M${x+28} 492h55l-28 56h-55z`);return p}));
+pon('#lee',T.solo_lee+' '+T.hecho);pon('#tit',T.lema);pon('#otra',T.otra);
+async function pedir(r,d){const x=await fetch(r,d?{method:'POST',body:JSON.stringify(d)}:{}).catch(()=>{throw Error(T.cerrado)}),j=await x.json();if(!x.ok)throw Error(j.error);return j}
+$('#len').replaceChildren(...['es','en'].map(i=>{const b=N('button','',i.toUpperCase());b.setAttribute('aria-pressed',i===IDI);b.setAttribute('aria-label',i==='es'?'Español':'English');b.onclick=()=>pedir('idioma',{a:i}).then(()=>location.reload()).catch(e=>pon('#err',e.message));return b}));
+function enlace(u,x){const a=N('a','',x);if(/^https:\/\//.test(u)){a.href=u;a.target='_blank';a.rel='noopener noreferrer'}return a}
+function caso(c,k){const d=N('div','caso '+k);d.append(N('b','',c.titulo));if(c.nota)d.append(N('p','nota',c.nota));if(c.detalle)d.append(N('p','',c.detalle));d.append(enlace(c.url,T.leer));return d}
+function fila(a,b){const d=N('div','fila');d.append(a,N('small','',b));return d}
+function muchas(l,n){if(l.length<=n)return l;const d=N('details');d.append(N('summary','',T.mas.replace('{}',l.length-n)),...l.slice(n));return [...l.slice(0,n),d]}
+function mostrar(r){document.body.dataset.v=r.veredicto;pon('#carga','');pon('#sis',T.lema+' · '+r.sistema);$('#tit').className='';pon('#tit',r.palabra);$('#mot').replaceChildren(...r.motivos.map(m=>N('li','',m)));$('#otra').hidden=false;const D=$('#detalle');D.replaceChildren();
+if(r.riesgo.length){const x=N('div','riesgo');x.append(N('h2','',T.riesgo),...r.riesgo.map(m=>N('p','',m)));D.append(x)}
+let hay=0;for(const k of ['si','quizas','no'])if(r.casos[k].length){hay=1;D.append(N('h2','',T[k]),...muchas(r.casos[k].map(c=>caso(c,k)),k==='no'?3:12))}if(!hay&&r.fuentes.some(f=>f.bien))D.append(N('p','lim',T.sin_casos));
+const d=N('div','dos'),a=N('section'),b=N('section');a.append(N('h2','',T.pendientes),...(r.pendientes.length?muchas(r.pendientes.map(p=>fila(N('b','',p.nombre),p.detalle)),8):[N('p','lim',T.nada)]));b.append(N('h2','',T.fuentes),...r.fuentes.map(f=>fila(enlace(f.url,f.nombre),f.bien?new URL(f.url).host:T.sin_bajar)),N('p','lim',T.limite));d.append(a,b);D.append(d)}
+async function seguir(){try{const D=await pedir('inicio');if(D.error){pon('#carga','');pon('#err',D.error);$('#otra').hidden=false;return}if(!D.listo){pon('#carga',D.fase+'…');return setTimeout(seguir,400)}mostrar(D)}catch(e){pon('#carga','');pon('#err',e.message)}}
+$('#otra').onclick=async()=>{$('#otra').hidden=true;document.body.dataset.v='';$('#detalle').replaceChildren();$('#mot').replaceChildren();pon('#sis','');pon('#err','');$('#tit').className='preg';pon('#tit',T.lema);try{await pedir('otra',{});seguir()}catch(e){pon('#err',e.message)}};
+addEventListener('pagehide',()=>navigator.sendBeacon('cerrar'));setInterval(()=>fetch('sigo').catch(()=>0),2000);seguir();
+</script></body></html>

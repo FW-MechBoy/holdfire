@@ -1,0 +1,15 @@
+[project]
+name = "holdfire"
+version = "1.0.0"
+description = "Si conviene actualizar hoy, según los problemas conocidos que tocan a tu equipo"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+
+[project.scripts]
+holdfire = "holdfire.__main__:main"
+
+[tool.setuptools.package-data]
+holdfire = ["*.html", "*.ico", "*.svg"]
+
+[tool.ruff]
+line-length = 260
