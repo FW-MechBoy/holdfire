@@ -1,6 +1,6 @@
 <p align="center"><a href="README.md"><img alt="Español" src="https://img.shields.io/badge/Espa%C3%B1ol-FF2E4D?style=for-the-badge"></a> <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-1B2233?style=for-the-badge"></a></p>
 
-<p align="center"><img src="docs/capturas/portada.es.png" alt="¿Actualizo hoy? Esperá, dale o no lo sé, con el motivo."></p>
+<p align="center"><img src="docs/capturas/espera.es.webp" alt="La ventana de Holdfire dice Esperá: un furgón frenado por una barrera, en una avenida de noche, y el motivo al lado"></p>
 
 <h1 align="center">Holdfire</h1>
 
@@ -17,8 +17,6 @@ Sale una actualización y nunca sabés si instalarla ya o esperar unos días. Lo
 
 Es gratis, de código abierto y no pide cuentas ni claves. No instala ni bloquea nada. Necesita internet para bajar las listas, pero las baja enteras y compara en tu máquina: lo que tenés instalado no sale de ahí.
 
-<img src="docs/capturas/espera.es.png" alt="La ventana de Holdfire dice Esperá: el controlador de sonido que nombra Microsoft está en este equipo">
-
 ## Cómo se usa
 
 Abrilo antes de actualizar. No hay nada que elegir:
@@ -30,7 +28,7 @@ Abrilo antes de actualizar. No hay nada que elegir:
 
 Si lo pendiente arregla fallas de seguridad, también te avisa que esperar tiene un costo.
 
-<img src="docs/capturas/dale.es.png" alt="La ventana de Holdfire dice Dale: los problemas publicados son de cosas que este equipo no tiene">
+<img src="docs/capturas/dale.es.webp" alt="La ventana de Holdfire dice Dale: los problemas publicados son de cosas que este equipo no tiene">
 
 ## Instalarlo en Windows
 
@@ -39,7 +37,7 @@ Si lo pendiente arregla fallas de seguridad, también te avisa que esperar tiene
 
 No hace falta tener Python: el instalador baja el oficial de python.org (11 MB), comprueba que sea el correcto y lo usa solo para esto. Después, buscá **Holdfire** en el menú Inicio. Para sacarlo: Aplicaciones instaladas, o `instalar.cmd -Quitar`.
 
-También queda el comando `holdfire`, para usarlo desde una terminal.
+También queda el comando `holdfire`, que abre la misma ventana.
 
 ## Instalarlo en Linux
 
@@ -60,15 +58,19 @@ python -m holdfire
 
 No hay bibliotecas que instalar. En Linux el comando suele ser `python3`. El idioma es el del sistema; con `--idioma es` o `--idioma en` lo elegís, y en la ventana hay un botón.
 
-## En la terminal
+## En un servidor Linux
+
+Sin escritorio, la respuesta se ve en la terminal, también por SSH:
 
 ```
 holdfire --consola
 ```
 
-<img src="docs/capturas/consola.es.png" alt="La barrera de Holdfire dibujada en una terminal, con el motivo abajo">
+<img src="docs/capturas/consola.es.png" alt="La misma avenida dibujada con letras en una terminal: Esperá, con el motivo y el furgón frenado">
 
-Para un script, con la respuesta en texto:
+Con la tecla **E** cambiás el idioma. Sin `--idioma` usa el del servidor, que muchas veces está en inglés.
+
+Para un script, en Windows o Linux, con la respuesta en texto:
 
 ```
 holdfire --texto

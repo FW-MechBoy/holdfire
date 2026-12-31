@@ -28,7 +28,8 @@ def _navegador(url: str) -> bool:
             if (ruta := Path(base) / programa).exists():
                 # de invitado: sin historial ni los avisos de bienvenida del navegador, que tapan la ventana
                 perfil = Path(os.environ.get("LOCALAPPDATA", base)) / "Holdfire" / "ventana"
-                subprocess.Popen([str(ruta), f"--app={url}", f"--user-data-dir={perfil}", "--window-size=1280,860", "--guest", "--no-first-run", "--no-default-browser-check"])
+                subprocess.Popen([str(ruta), f"--app={url}", f"--user-data-dir={perfil}", "--window-size=1280,860", "--guest", "--no-first-run", "--no-default-browser-check",
+                                  "--disable-features=CalculateNativeWinOcclusion"])          # sin esto, si nace tapada por otra ventana queda negra
                 return True
     return webbrowser.open(url)
 
@@ -37,7 +38,8 @@ class Ventana:
     def __init__(self, equipo: Any, idioma: str, sistema: Any) -> None:
         self.equipo, self.idioma, self.sistema, self.t = equipo, idioma, sistema, equipo.t
         self.clave, self.candado = secrets.token_urlsafe(24), threading.Lock()
-        self.limite, self.cierre, self.vista, self.leido, self.error = 0.0, 0.0, False, False, ""
+        self.limite, self.cierre, self.vista, self.leido = 0.0, 0.0, False, False
+        self.error: Exception | None = None
 
     def pagina(self) -> str:
         datos = json.dumps(self.t["ui"], ensure_ascii=False).replace("<", "\\u003c")
@@ -53,22 +55,26 @@ class Ventana:
                 self.limite = ahora + SIN_SENALES
 
     def leer(self) -> None:
-        self.leido, self.error = False, ""
+        self.leido, self.error = False, None
         try:
             self.equipo.leer()
+            self.equipo.informe()          # si los datos no se pueden contar, también es una falla: en «inicio» parecería que el programa se cerró
             self.leido = True
         except Exception as e:  # noqa: BLE001 - la persona solo ve la ventana: cualquier falla se dice ahí
-            self.error = textos.decir(self.t, e)
+            self.error = e
 
     def inicio(self) -> dict[str, Any]:
-        return {"listo": self.leido, "error": self.error, "fase": self.t["ui"][self.equipo.fase], **(self.equipo.informe() if self.leido else {})}
+        """La respuesta o, si algo falló, un «no lo sé» con el motivo. Los dos en el idioma de ahora."""
+        r = textos.fallo(self.t, textos.decir(self.t, e)) if (e := self.error) else self.equipo.informe() if self.leido else {}
+        return {"listo": bool(r), "fase": self.t["ui"][self.equipo.fase], **r}
 
     def pedido(self, ruta: str, d: dict[str, Any]) -> Any:
         if ruta == "idioma" and d.get("a") in textos.TEXTOS:
             self.idioma = d["a"]
             self.t = self.equipo.t = textos.TEXTOS[self.idioma]
-        elif ruta == "otra" and (self.leido or self.error):          # si ya está mirando, no empieza otra vez
-            self.leido, self.error = False, ""
+            return self.t["ui"]
+        if ruta == "otra" and (self.leido or self.error):          # si ya está mirando, no empieza otra vez
+            self.leido, self.error = False, None
             threading.Thread(target=self.leer, daemon=True).start()
         return {}
 

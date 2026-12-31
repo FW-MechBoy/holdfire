@@ -1,6 +1,6 @@
 <p align="center"><a href="README.md"><img alt="Español" src="https://img.shields.io/badge/Espa%C3%B1ol-1B2233?style=for-the-badge"></a> <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-FF2E4D?style=for-the-badge"></a></p>
 
-<p align="center"><img src="docs/capturas/portada.en.png" alt="Should I update today? Hold, go ahead or I don't know, with the reason."></p>
+<p align="center"><img src="docs/capturas/espera.en.webp" alt="The Holdfire window says Hold: a van stopped by a barrier on a night avenue, with the reason beside it"></p>
 
 <h1 align="center">Holdfire</h1>
 
@@ -15,8 +15,6 @@ An update comes out and you never know whether to install it now or wait a few d
 
 It is free, open source, and needs no accounts or keys. It installs and blocks nothing. It needs internet to download the lists, but it downloads them whole and compares them on your machine: what you have installed never leaves it.
 
-<img src="docs/capturas/espera.en.png" alt="The Holdfire window says Hold: the sound driver Microsoft names is on this computer">
-
 ## How to use it
 
 Open it before you update. There is nothing to choose:
@@ -28,7 +26,7 @@ Open it before you update. There is nothing to choose:
 
 If what is pending fixes security flaws, it also warns you that waiting has a cost.
 
-<img src="docs/capturas/dale.en.png" alt="The Holdfire window says Go ahead: the published problems are about things this computer does not have">
+<img src="docs/capturas/dale.en.webp" alt="The Holdfire window says Go ahead: the published problems are about things this computer does not have">
 
 ## Install it on Windows
 
@@ -37,7 +35,7 @@ If what is pending fixes security flaws, it also warns you that waiting has a co
 
 You don't need Python: the installer downloads the official one from python.org (11 MB), checks that it is the right file and uses it only for this. Then search for **Holdfire** in the Start menu. To remove it: Installed apps, or `instalar.cmd -Quitar`.
 
-You also get the `holdfire` command, to use it from a terminal.
+You also get the `holdfire` command, which opens the same window.
 
 ## Install it on Linux
 
@@ -58,15 +56,19 @@ python -m holdfire
 
 There are no libraries to install. On Linux the command is usually `python3`. It uses the system language; choose with `--lang es` or `--lang en`, and the window has a button for it.
 
-## In the terminal
+## On a Linux server
+
+Without a desktop, the answer shows in the terminal, over SSH too:
 
 ```
 holdfire --console
 ```
 
-<img src="docs/capturas/consola.en.png" alt="The Holdfire barrier drawn in a terminal, with the reason below">
+<img src="docs/capturas/consola.en.png" alt="The same avenue drawn with characters in a terminal: Hold, with the reason and the van stopped">
 
-For a script, with the answer as text:
+Press **E** to switch the language. Without `--lang`, it uses the server's, which is often English.
+
+For a script, on Windows or Linux, with the answer as text:
 
 ```
 holdfire --text

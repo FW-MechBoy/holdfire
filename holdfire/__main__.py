@@ -115,9 +115,10 @@ def main() -> int:
     p = argparse.ArgumentParser(prog="holdfire", description=a["que"])
     p.add_argument("--version", action="version", version=f"Holdfire {__version__}. {t['consola']['hecho']}: https://github.com/FW-MechBoy/holdfire")
     p.add_argument("--idioma", "--lang", choices=("es", "en"), help=a["idioma"])
-    p.add_argument("--consola", "--console", action="store_true", help=a["consola"])
+    p.add_argument("--consola", "--console", action="store_true", help=argparse.SUPPRESS if WINDOWS else a["consola"])
     p.add_argument("--texto", "--text", action="store_true", help=a["texto"])
     d = p.parse_args()
+    d.consola &= not WINDOWS          # en Windows siempre es la ventana
     e = Equipo(t)
     sin_escritorio = not WINDOWS and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
     if not d.texto and (d.consola or sin_escritorio) and terminal.sirve():
@@ -132,7 +133,7 @@ def main() -> int:
         return mostrar(e)
     from .ventana import Ventana
     salida = Ventana(e, idioma, sistema).abrir()
-    return consola.abrir(e) if salida == 2 and terminal.sirve() else salida          # sin navegador, la consola
+    return consola.abrir(e) if salida == 2 and not WINDOWS and terminal.sirve() else salida          # sin navegador, la consola
 
 
 def correr() -> int:

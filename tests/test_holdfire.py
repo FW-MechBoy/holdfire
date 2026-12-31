@@ -19,6 +19,7 @@ from unittest import mock
 from holdfire import __main__ as programa
 from holdfire import consola, motor, red, terminal, textos
 from holdfire.ventana import Ventana
+from tests.test_consola import abrir, hasta_el_final
 
 AHORA = time.mktime((2026, 12, 30, 12, 0, 0, 0, 0, -1))
 
@@ -216,19 +217,9 @@ class Completo(unittest.TestCase):
 
     def test_se_dibuja_en_cualquier_tamano(self):
         for t in textos.TEXTOS.values():
-            for medida in ((1, 1), (12, 5), (40, 18), (80, 24), (240, 70)):
-                c, p = consola.Consola(programa.Equipo(t)), terminal.Pantalla(consola.FONDO, medida)
-                for tecla in ("", "fin", "enter"):
-                    c.tocar(tecla, 5)
-                    c.dibujar(p, 1.0)
-                    if c.tarea:
-                        c.tarea.hilo.join()
-                    c.avanzar()
-                    c.dibujar(p, 1.0)
-                    self.assertEqual({len(f) for f in p.celdas}, {medida[0]})
-                if medida[0] >= 80:
-                    self.assertIn(t["palabra"]["espera"].upper(), "\n".join("".join(x[0] for x in f) for f in p.celdas))
-                self.assertTrue(c.tocar("q", 5))
+            for medida in ((1, 1), (40, 18), (80, 24)):
+                c = abrir(programa.Equipo(t), medida)
+                self.assertEqual((len(hasta_el_final(c)[0]), c.i["palabra"]), (medida[0] * medida[1], t["palabra"]["espera"]))
 
     def test_la_ventana_solo_contesta_con_la_clave_y_por_la_direccion_local(self):
         v = Ventana(programa.Equipo(textos.TEXTOS["es"]), "es", None)
@@ -242,15 +233,30 @@ class Completo(unittest.TestCase):
             with urllib.request.urlopen(base + v.clave + "/" + ruta, datos) as r:
                 return r.read()
         self.assertIn(b"Holdfire", pedir(""))
-        self.assertEqual(json.loads(pedir("inicio")), {"listo": False, "error": "", "fase": "Mirando tu equipo"})
+        self.assertEqual(json.loads(pedir("inicio")), {"listo": False, "fase": "Mirando tu equipo"})
         v.leer()
         self.assertEqual(json.loads(pedir("inicio"))["veredicto"], "espera")
-        pedir("idioma", b'{"a": "en"}')
+        self.assertEqual(json.loads(pedir("idioma", b'{"a": "en"}'))["otra"], "Check again")
         self.assertEqual(json.loads(pedir("inicio"))["palabra"], "Hold.")
+        v.error = OSError("disk")          # una falla también es una respuesta, en el idioma de ahora
+        r = json.loads(pedir("inicio"))
+        self.assertEqual((r["listo"], r["palabra"], r["motivos"]), (True, "I don't know.", ["It failed: disk"]))
+        with mock.patch.object(v.equipo, "informe", side_effect=KeyError("kb")):          # datos que no se pueden contar: lo dice, no parece cerrado
+            v.leer()
+            self.assertEqual(json.loads(pedir("inicio"))["veredicto"], "no_se")
         for url, cabecera in ((base + "otra/", {}), (base + v.clave + "/", {"Host": "malo.example"})):
             with self.assertRaises(urllib.error.HTTPError) as e:
                 urllib.request.urlopen(urllib.request.Request(url, headers=cabecera))
             e.exception.close()
+
+
+class EnWindowsNoHayConsola(unittest.TestCase):
+    def test_siempre_abre_la_ventana(self):
+        for orden in ([], ["--consola"]):
+            with mock.patch.object(programa, "WINDOWS", True), mock.patch.object(programa.os, "system"), mock.patch("holdfire.ventana.Ventana.abrir", return_value=2) as ventana, mock.patch.object(consola, "abrir") as terminal_, mock.patch.object(terminal, "sirve", return_value=True), mock.patch.object(sys, "argv", ["holdfire", *orden]):
+                self.assertEqual(programa.main(), 2)
+            ventana.assert_called_once()
+            terminal_.assert_not_called()
 
 
 class Textos(unittest.TestCase):
@@ -258,6 +264,21 @@ class Textos(unittest.TestCase):
         def claves(d, antes=""):
             return {k2 for k, v in d.items() for k2 in (claves(v, f"{antes}{k}.") if isinstance(v, dict) else {(antes + k, str(v).count("{}"), len(v) if isinstance(v, list) else 0)})}
         self.assertEqual(claves(textos.TEXTOS["es"]), claves(textos.TEXTOS["en"]))
+
+    def test_el_furgon_lleva_el_nombre_de_lo_pendiente(self):
+        def dice(motivos, *pendientes):
+            return textos.letrero({"motivos": motivos, "pendientes": pendientes})
+        nucleo, otro = {"nombre": "linux-image-7.0.0-30-generic"}, {"nombre": "cups"}
+        self.assertEqual(dice([("nada_te_toca", "KB5000009")], {"kb": "KB5000009"}), "KB5000009")
+        self.assertEqual(dice([("nada_te_toca_linux", 2)], nucleo, otro), "LINUX +1")
+        self.assertEqual(dice([("te_toca", "Printer is broken", "cups")], nucleo, otro), "CUPS +1")
+        self.assertEqual(dice([("te_toca", "mesa-26.1.2-3.fc44", "mesa-26.1.2-3.fc44")], otro), "MESA")
+        self.assertEqual(dice([("al_dia_linux",)]), "")
+
+    def test_cada_respuesta_se_puede_escribir_en_grande(self):
+        for t in textos.TEXTOS.values():
+            for palabra in t["palabra"].values():
+                self.assertTrue(consola.letras(palabra, 0, 10, 10))
 
     def test_cada_pieza_tiene_nombre(self):
         self.assertEqual({*motor.PIEZAS, "servidor"}, set(textos.TEXTOS["es"]["piezas"]))
