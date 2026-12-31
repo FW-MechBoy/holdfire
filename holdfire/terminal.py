@@ -71,7 +71,7 @@ def codigo(color: Color, fondo: bool, cuantos: int, trama: int) -> str:
 
 
 ESCAPES = {"A": "arriba", "B": "abajo", "H": "inicio", "F": "fin", "5~": "repag", "6~": "avpag", "1~": "inicio", "4~": "fin", "7~": "inicio", "8~": "fin"}
-PARTES = re.compile(r"\x1bP[\s\S]*?\x1b\\|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-9;:?<=>]*[ -/]*[@-~]|\x1bO[A-Z]|[^\x1b]|\x1b[^\[\]OP]")
+PARTES = re.compile(r"\x1bP[\s\S]*?\x1b\\|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-9;:?<=>]*[ -/]*[@-~]|\x1bO[A-Z]|[^\x1b]|\x1b(?=\x1b)|\x1b[^\[\]OP\x1b]")          # Esc suelta no se come la respuesta que venga detrás
 
 
 def leer(texto: str) -> tuple[list[str], str]:
@@ -282,8 +282,8 @@ def sirve() -> bool:
 
 
 def limpiar(texto: str) -> str:
-    """Los nombres vienen de afuera: sin caracteres de control ni de ancho doble, que romperían el dibujo."""
-    return "".join("?" if unicodedata.east_asian_width(c) in "WF" else c for c in texto if unicodedata.category(c)[0] != "C" and not unicodedata.combining(c))
+    """Los nombres vienen de afuera: sin caracteres de control ni de ancho doble o nulo, que romperían el dibujo."""
+    return "".join("?" if unicodedata.east_asian_width(c) in "WF" else c for c in unicodedata.normalize("NFC", texto) if unicodedata.category(c)[0] != "C" and unicodedata.category(c) not in ("Mn", "Me"))
 
 
 class Tarea:

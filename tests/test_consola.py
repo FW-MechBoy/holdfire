@@ -209,7 +209,11 @@ class Terminal(unittest.TestCase):
         self.assertEqual(terminal.leer("\x1b[A\x1b[6~qE\r\x0c"), (["arriba", "avpag", "q", "e", "enter", "repintar"], ""))
         self.assertEqual(terminal.leer("\x1bP1$r48;2;1;2;3m\x1b\\\x1b[?62;22c"), (["=color", "=da"], ""))
         self.assertEqual(terminal.leer("\x1bP1$r0;48:2:1:1:2:3m\x1b\\")[0] + terminal.leer("\x1bP0$r\x1b\\")[0], ["=color"])
+        self.assertEqual((terminal.leer("\x1b\x1b[0n"), terminal.leer("\x1b\x1b[B")), ((["=listo"], ""), (["abajo"], "")))          # Esc suelta no se come lo que viene detrás
         self.assertEqual((terminal.leer("x\x1b["), terminal.leer("\x1bP1$r48;2")), ((["x"], "\x1b["), ([], "\x1bP1$r48;2")))
+
+    def test_los_nombres_ocupan_lo_que_se_ve(self):
+        self.assertEqual(terminal.limpiar("Camio\u0301n \u2764\ufe0f \u0915\u0941\u20dd\udcff\u200b"), "Camión \u2764 \u0915")
 
     def test_los_colores_existen(self):
         for color in ((0, 0, 0), (12, 8, 40), (255, 80, 100), (255, 255, 255)):
