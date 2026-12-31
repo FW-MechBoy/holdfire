@@ -275,7 +275,7 @@ class Terminal(unittest.TestCase):
                 if not pid:
                     os.chdir(Path(__file__).parents[1])
                     os.execve(sys.executable, [sys.executable, "-c", codigo], {**os.environ, "TERM": "xterm-256color"})
-                otra = os.open(os.ptsname(fd), os.O_RDWR | os.O_NOCTTY)
+                otra = os.open(f"/dev/pts/{struct.unpack('I', fcntl.ioctl(fd, 0x80045430, bytes(4)))[0]}", os.O_RDWR | os.O_NOCTTY)          # TIOCGPTN: os.ptsname recién está en Python 3.13
                 fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
                 antes, salida, limite, tocado, estado = termios.tcgetattr(otra), b"", time.monotonic() + 15, False, 0
                 while time.monotonic() < limite:
